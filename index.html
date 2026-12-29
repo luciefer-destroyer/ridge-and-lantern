@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ridge &amp; Lantern — Himalayan treks (sample site)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Manrope:wght@300..700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e2140;--ink2:#152c52;--line:rgba(233,228,216,.17);--paper:#f1eadd;--muted:#b3c1d8;--gold:#eab762;--rose:#e78a68}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font:400 16px/1.65 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;font-weight:350;line-height:1.06;letter-spacing:-.015em}
+h2{font-size:clamp(2.1rem,4.6vw,3.8rem)}
+em{font-style:italic;color:var(--gold)}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.eyebrow{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.btn{display:inline-block;padding:15px 30px;border-radius:99px;border:1px solid var(--gold);background:var(--gold);color:#1b1206;font-weight:600;font-size:.9rem;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px -12px rgba(226,179,107,.6)}
+.btn.ghost{background:transparent;color:var(--paper);border-color:var(--line)}
+header{position:fixed;inset:0 0 auto;z-index:20;padding:18px 0;transition:background .3s,padding .3s}
+header.solid{background:rgba(14,33,64,.86);backdrop-filter:blur(14px);padding:10px 0;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:Fraunces,serif;font-size:1.3rem;display:flex;align-items:center;gap:10px}
+nav{display:flex;gap:30px;align-items:center;font-size:.88rem}
+nav a:not(.btn){opacity:.8}nav a:hover{opacity:1}
+nav .btn{padding:10px 20px}
+
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:var(--ink)}
+.scene{position:absolute;inset:0;animation:drift 30s ease-out both}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;scale:1.07;filter:saturate(.9);will-change:translate}
+@keyframes drift{from{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.scene{animation:none}}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,var(--ink));pointer-events:none}
+.stage::after{content:"";position:absolute;inset:auto 0 0;height:70px;background:linear-gradient(transparent,rgba(14,33,64,.85));pointer-events:none}.note{z-index:1}
+.hero .copy{position:absolute;z-index:2;left:0;right:0;bottom:9svh;pointer-events:none}
+.hero h1{font-size:clamp(2.8rem,8vw,7rem);max-width:12ch;text-shadow:0 4px 40px rgba(4,8,14,.6)}
+.hero .eyebrow{text-shadow:0 1px 10px #000,0 0 3px #000}
+.hero p{max-width:46ch;margin:22px 0 30px;font-size:1.06rem;text-shadow:0 2px 14px #000}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;pointer-events:auto}
+.hint{position:absolute;z-index:2;right:24px;top:96px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;opacity:.65;pointer-events:none}
+
+section{padding:clamp(80px,11vw,150px) 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:48px}
+.head p{max-width:42ch;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:18px}
+.tabs button{background:var(--ink2);border:0;padding:22px 24px;text-align:left;cursor:pointer;transition:background .3s}
+.tabs button[aria-pressed=true]{background:linear-gradient(160deg,#20304a,#131f31);box-shadow:inset 0 -2px var(--gold)}
+.tabs b{display:block;font:400 1.35rem/1.2 Fraunces,serif}
+.tabs span{font-size:.8rem;color:var(--muted)}
+.explorer{display:grid;grid-template-columns:1.65fr 1fr;gap:18px}
+.stage,.panel,.profile{border:1px solid var(--line);border-radius:18px;background:var(--ink2);overflow:hidden}
+.stage{position:relative;height:580px;background:linear-gradient(#3d4a6b,#8c86a3 45%,#c9b2b4 70%,#5d6c8c)}
+.stage canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.tag{position:absolute;left:18px;top:18px;background:rgba(14,33,64,.72);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;padding:12px 16px;pointer-events:none}
+.tag b{display:block;font:400 1.7rem/1.1 Fraunces,serif;color:var(--gold)}
+.tag span{font-size:.78rem;color:var(--muted)}
+.note{position:absolute;right:14px;left:14px;bottom:10px;text-align:right;font-size:.66rem;opacity:.8;text-shadow:0 1px 4px #000;pointer-events:none}
+.panel{display:flex;flex-direction:column;height:580px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.facts div{padding:18px 8px;text-align:center}
+.facts b{display:block;font:400 1.45rem Fraunces,serif}
+.facts span{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.days{overflow:auto;padding:8px;scrollbar-width:thin;scrollbar-color:#33435c transparent;position:relative}
+.days button{width:100%;display:grid;grid-template-columns:42px 1fr auto;gap:10px;align-items:center;background:none;border:0;border-radius:12px;padding:12px 10px;text-align:left;cursor:pointer}
+.days button:hover{background:rgba(255,255,255,.04)}
+.days button[aria-current=true]{background:rgba(226,179,107,.14)}
+.days i{font:italic 400 1.2rem Fraunces,serif;color:var(--gold)}
+.days small{color:var(--muted)}
+.profile{margin-top:18px;padding:18px 18px 8px}
+.profile p{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.profile svg{width:100%;height:170px;display:block;overflow:visible}
+
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;align-items:end;height:230px}
+.months div{display:flex;flex-direction:column;justify-content:end;height:100%;text-align:center;font-size:.75rem;color:var(--muted);gap:10px}
+.months i{display:block;border-radius:8px 8px 3px 3px;background:#1c2a40}
+.months .best i{background:linear-gradient(var(--gold),#8c5a3c)}
+.months .best span{color:var(--paper)}
+.legend{margin-top:26px;color:var(--muted);font-size:.9rem}
+
+.why{background:var(--paper);color:#16202e}
+.why .eyebrow{color:#9a6226}.why em{color:#b4602f}
+.why .head p{color:#55606e}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #16202e2b}
+.cols article{padding:34px 24px 0 0}
+.cols b{font:italic 400 2.6rem Fraunces,serif;color:#b4602f}
+.cols h3{font-size:1.45rem;margin:18px 0 12px}
+.cols p{color:#55606e;font-size:.93rem}
+
+.planner{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form,.quote{border:1px solid var(--line);border-radius:22px;padding:clamp(24px,4vw,44px);background:var(--ink2)}
+.form label{display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.form select,.form input[type=text]{width:100%;background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:22px}
+.form input[type=range]{width:100%;accent-color:var(--gold);margin-bottom:22px}
+.quote{background:linear-gradient(165deg,#1d2b44,#152c52 70%);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.price{font:300 clamp(3rem,6vw,4.6rem)/1 Fraunces,serif;color:var(--gold)}
+.quote ul{list-style:none}
+.quote li{padding:11px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;font-size:.92rem}
+.quote li span{color:var(--muted)}
+#msg{font-size:.9rem;color:var(--gold);min-height:1.5em;margin-top:12px}
+
+.stays{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.stays article{border:1px solid var(--line);border-radius:22px;padding:34px 30px;background:linear-gradient(170deg,#18263d,#152c52 75%)}
+.stays span{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.stays article{overflow:hidden}.stays img{display:block;width:calc(100% + 60px);height:300px;object-fit:cover;margin:-34px -30px 28px}
+.stays h3{font-size:1.7rem;margin:14px 0 12px}
+.band{position:relative;height:78vh;min-height:460px;overflow:hidden}.band img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--ink),transparent 30%,transparent 55%,rgba(14,33,64,.9))}
+.band div{position:absolute;z-index:1;left:0;right:0;bottom:48px}.stays p{color:var(--muted);font-size:.93rem}
+.dep{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:16px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.dep b{font:400 1.35rem Fraunces,serif}.dep span{color:var(--muted);font-size:.9rem}
+.dep .btn{padding:10px 22px}
+.faq{display:grid;grid-template-columns:1fr 1.6fr;gap:40px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font:400 1.25rem Fraunces,serif}
+details p{color:var(--muted);margin-top:12px;max-width:60ch}
+footer{border-top:1px solid var(--line);padding:60px 0;color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px #000}
+.card figure{position:relative;aspect-ratio:4/3;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;filter:saturate(.85);transition:transform .8s}
+.card:hover img{transform:scale(1.05)}
+.save{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(14,33,64,.6);backdrop-filter:blur(8px);cursor:pointer;font-size:1.15rem;line-height:1}
+.save[aria-pressed=true]{background:var(--paper);color:#c4552f}
+.card>div{padding:20px 22px 22px;display:flex;flex-direction:column;gap:14px;flex:1}
+.chips{display:flex;gap:8px;flex-wrap:wrap;font-size:.74rem;color:var(--muted)}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:5px 12px;display:flex;gap:8px;align-items:center}
+.level{display:inline-block;width:44px;height:5px;border-radius:9px;background:linear-gradient(90deg,var(--gold) var(--l),#2a3950 0)}
+.card h3{font-size:1.55rem}
+.card .from{margin-top:auto;text-align:right;color:var(--muted);font-size:.85rem}
+.card .from b{font:400 1.6rem Fraunces,serif;color:var(--paper)}
+.card .acts{display:flex;gap:10px}.card .acts .btn{flex:1;text-align:center;padding:12px 10px}
+#compare{margin-top:22px;overflow-x:auto}#compare table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:420px}
+#compare td,#compare th{padding:13px 12px;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+#compare th{font:400 1.15rem Fraunces,serif}#compare td:first-child{color:var(--muted)}
+
+.about{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.box{border:1px solid var(--line);border-radius:22px;padding:30px 28px;background:var(--ink2)}
+.box h3{font-size:1.45rem;margin-bottom:16px}.box ul{list-style:none}
+.box li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.93rem}.box li:last-child{border:0}
+.box li::before{content:"✓";color:var(--gold)}.box .no li::before{content:"–";color:var(--muted)}
+.box .no{color:var(--muted);margin-top:18px}.box h4{font:400 1.1rem Fraunces,serif;margin-top:22px}
+.why-list{counter-reset:w}.why-list li::before{counter-increment:w;content:"0" counter(w);font:italic 400 1.1rem Fraunces,serif}
+.grade{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 14px}.grade i{height:7px;border-radius:9px;background:#24334d}.grade i.on{background:var(--gold)}
+.box p{color:var(--muted);font-size:.93rem}
+.days em{display:block;font-size:.72rem;color:var(--muted);font-style:normal}
+.bar{position:fixed;z-index:19;left:50%;bottom:16px;translate:-50% 160%;transition:translate .45s;width:min(720px,100% - 24px);display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 10px 10px 24px;border:1px solid var(--line);border-radius:99px;background:rgba(21,44,82,.9);backdrop-filter:blur(14px);visibility:hidden}
+.bar.on{translate:-50% 0;visibility:visible}.bar b{display:block;font:400 1.05rem Fraunces,serif}.bar span{font-size:.75rem;color:var(--muted)}.bar .btn{padding:11px 22px;white-space:nowrap}
+
+.explorer{grid-template-columns:1fr}
+.stage{height:min(78vh,720px);min-height:520px;background:radial-gradient(120% 100% at 50% 20%,#f4f0e7,#ddd8cc);border-color:#cfc8b8;color:#2b2a26}
+.stage::after{display:none}.stage canvas{position:absolute;inset:0}
+.panel{height:420px}
+.tag{background:rgba(253,250,243,.9);border-color:#d8d0bf;box-shadow:0 10px 30px -18px #3a3020;min-width:180px}.tag b{color:#a8452c}.tag span{color:#6b665c;display:block}#tKm{margin-top:4px}
+.note{color:#6b665c;text-shadow:none;opacity:1}
+.labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.labels>*{position:absolute;left:0;top:0;white-space:nowrap;visibility:hidden}
+.camp{translate:-50% calc(-100% - 12px);pointer-events:auto;cursor:pointer;font-size:.72rem;font-weight:600;padding:4px 10px;border-radius:99px;border:1px solid #cdc4b1;background:rgba(253,250,243,.92);color:#3b372f;box-shadow:0 6px 16px -10px #2a2010}
+.camp.now{background:#c4452a;border-color:#c4452a;color:#fff;translate:-50% calc(-100% - 30px)}
+.camp.high{border-color:#a8452c;color:#a8452c}.camp.now.high{color:#fff}
+.peak{translate:-50% -100%;display:flex;flex-direction:column-reverse;align-items:center;line-height:1.15;color:#2f3440;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 8px #fff}
+.peak i{width:0;height:0;border:5px solid transparent;border-bottom:8px solid #2f3440;border-top:0;margin-top:3px}
+.peak b{font:italic 500 .86rem Fraunces,serif}.peak span{font-size:.62rem;order:-1;opacity:.75}
+.tools{position:absolute;right:14px;top:14px;z-index:2;display:flex;gap:6px}
+.tools button{height:36px;min-width:36px;padding:0 13px;border-radius:99px;border:1px solid #cdc4b1;background:rgba(253,250,243,.92);color:#2b2a26;cursor:pointer;font-size:.8rem;font-weight:600}
+.tools button:first-child{background:#24303f;border-color:#24303f;color:#fdfaf3}
+.stage.busy::before{content:"Shaping the mountains…";position:absolute;inset:0;display:grid;place-items:center;font:italic 1.2rem Fraunces,serif;color:#6b665c}
+@media(max-width:600px){.tools{top:auto;bottom:40px;right:8px;gap:4px}.note{font-size:.56rem;text-align:center}}
+
+section{scroll-margin-top:110px}
+.sub{position:sticky;top:62px;z-index:15;background:rgba(14,33,64,.92);backdrop-filter:blur(14px);border-block:1px solid var(--line)}
+.sub .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
+.sub a{display:block!important;flex:none;padding:15px 16px;font-size:.86rem;white-space:nowrap;color:var(--muted);border-bottom:2px solid transparent}
+.sub a.on{color:var(--paper);border-color:var(--gold)}
+.glance{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:18px}
+.glance div{background:var(--ink2);padding:18px 20px}.glance dt{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}.glance dd{font:400 1.3rem Fraunces,serif;margin-top:6px}
+.plan-list{margin-top:26px}.plan-list summary{display:grid;grid-template-columns:70px 1fr auto;gap:14px;align-items:baseline;list-style:none}
+.plan-list summary i{font:italic 400 1rem Fraunces,serif;color:var(--gold)}.plan-list summary small{font:400 .8rem Manrope,sans-serif;color:var(--muted)}
+.plan-list p{padding-left:84px}.plan-list button{margin:12px 0 0 84px;padding:9px 18px;font-size:.8rem}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:30px}
+.tiers b{display:block;font:300 2.4rem Fraunces,serif;color:var(--gold);margin:8px 0}
+.review{display:flex;flex-direction:column;gap:14px;border-style:dashed}.stars{color:var(--muted);letter-spacing:4px}
+.review footer{border:0;padding:0;margin-top:auto;display:flex;gap:12px;align-items:center;font-size:.82rem;color:var(--muted)}
+.review footer i{width:40px;height:40px;border-radius:50%;border:1px dashed var(--line);display:grid;place-items:center;font-style:normal}.review footer b{display:block;color:var(--paper);font-weight:500}
+
+@media(max-width:900px){.sub{top:56px}.plan-list summary{grid-template-columns:52px 1fr}.plan-list summary small{grid-column:2}.plan-list p,.plan-list button{margin-left:0;padding-left:0}.plan-list button{padding:9px 18px}.stage{min-height:0}.about{grid-template-columns:1fr}.card .acts{flex-direction:column}
+ .stays,.faq{grid-template-columns:1fr}.stays h3{margin-top:14px}
+ .dep{grid-template-columns:1fr auto}.dep span{grid-column:1}.dep .btn{grid-column:2;grid-row:1/4}
+ nav a:not(.btn){display:none}
+ .explorer,.planner{grid-template-columns:1fr}
+ .stage{height:500px}.panel{height:420px}
+ .cols{grid-template-columns:1fr 1fr}
+ .tabs{grid-template-columns:1fr}
+ .tabs button{padding:14px 18px}
+ .hint{display:none}
+}
+@media(max-width:560px){.logo{font-size:1.1rem;white-space:nowrap}nav .btn{padding:9px 14px;white-space:nowrap}.cols{grid-template-columns:1fr}.months{gap:4px;font-size:.6rem}.months div{font-size:.62rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
+
+/* depth and finish on the royal navy */
+body{background:linear-gradient(180deg,#0e2140,#0b1b36 40%,#0e2140 70%,#08142a)}
+#overview,#dates,#prepare,#plan{background:linear-gradient(180deg,transparent,rgba(5,13,30,.55) 18%,rgba(5,13,30,.55) 82%,transparent)}
+.box,.card,.form,.quote,.panel,.profile,.stays article,.glance div,.tabs button{background:linear-gradient(165deg,#1b3766,#132a50 55%,#102445)}
+.box,.card,.form,.quote,.panel,.profile,.stays article,.glance{border-color:rgba(234,183,98,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 30px 60px -36px rgba(0,0,0,.75)}
+.tabs button[aria-pressed=true]{background:linear-gradient(160deg,#27487f,#172f58);box-shadow:inset 0 -3px var(--gold)}
+.eyebrow{display:flex;align-items:center;gap:14px}.eyebrow::before{content:"";width:34px;height:1px;background:currentColor;flex:none}
+h2{letter-spacing:-.022em}
+.btn:not(.ghost){background:linear-gradient(180deg,#f4cb7e,#dfa84e);border-color:#e8b866;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 12px 28px -14px rgba(234,183,98,.7)}
+.btn.ghost{border-color:rgba(234,183,98,.45)}
+.why .eyebrow{color:#9a6226}
+
+/* one quiet mountain behind the whole page: Ama Dablam, cut from its sky and tinted to the navy */
+body::before{content:"";position:fixed;z-index:-1;left:0;right:0;bottom:0;height:max(78vh,44vw);background:url(photos/backdrop.webp) 50% 0/cover no-repeat;opacity:.62;pointer-events:none}
+.box,.card,.form,.quote,.panel,.profile,.stays article,.glance div,.tabs button{background:linear-gradient(165deg,rgba(27,55,102,.88),rgba(19,42,80,.86) 55%,rgba(16,36,69,.84))}
+.tabs button[aria-pressed=true]{background:linear-gradient(160deg,#27487f,#172f58)}
+.glance{background:transparent}
+@media(max-width:600px){body::before{height:62vh;background-position:32% 0;opacity:.55}}
+
+/* the front photo melts into the page, and the background mountain only arrives once it has scrolled away */
+body::before{opacity:var(--bd,0);transition:opacity .2s linear}
+.hero::after{height:68%;background:linear-gradient(rgba(14,33,64,0),rgba(14,33,64,.18) 22%,rgba(14,33,64,.48) 46%,rgba(14,33,64,.78) 68%,rgba(14,33,64,.95) 86%,#0e2140)}
+
+/* the guide who walks the map with you */
+.guide{position:absolute;left:16px;bottom:30px;z-index:2;width:min(340px,100% - 32px);display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:18px;border:1px solid #d8d0bf;background:rgba(253,250,243,.95);color:#2b2a26;box-shadow:0 18px 36px -22px #3a3020}
+.face{width:46px;height:46px;flex:none;border-radius:50%}
+.guide b{display:block;font:500 .95rem Fraunces,serif;color:#a8452c}.guide b small{font:600 .6rem Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7d776a;margin-left:8px}
+.guide p{font-size:.84rem;line-height:1.55;margin-top:3px}
+.guide.say p{animation:say .6s ease-out}@keyframes say{from{opacity:0;transform:translateY(6px)}}
+.guide.below{position:static;width:auto;margin-top:10px}
+.meet{display:flex;gap:14px;align-items:center;border-top:1px solid var(--line);padding-top:22px}.meet b{display:block;font:italic 400 1.2rem Fraunces,serif}.meet span{font-size:.78rem;color:var(--muted)}
+
+/* the guide's trail logbook */
+.sub button{flex:none;margin-left:auto;align-self:center;background:none;border:1px solid rgba(234,183,98,.5);border-radius:99px;padding:7px 16px;font-size:.82rem;white-space:nowrap;color:var(--gold);cursor:pointer}
+.guide button,.meet button{background:none;border:0;padding:0;margin-top:6px;font-size:.78rem;font-weight:700;color:#a8452c;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.meet button{color:var(--gold);display:block}
+.book{margin:auto;width:min(860px,100% - 24px);max-height:min(88vh,640px);overflow:auto;border:0;border-radius:18px;padding:0;background:#f4efe3;color:#2b2a26;box-shadow:0 40px 90px -30px #000}
+.book::backdrop{background:rgba(4,10,22,.72);backdrop-filter:blur(5px)}
+.book[open]{animation:say .45s ease-out}
+.pages{display:grid;grid-template-columns:1fr 1fr}
+.pages>div{padding:34px 32px}
+.pages>div+div{border-left:1px dashed #bfb49c;background:linear-gradient(90deg,rgba(90,70,40,.09),transparent 30px)}
+.book h3{font-size:1.8rem;margin:14px 0 4px}.book .face{width:92px;height:92px}
+.book .kind{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:#8a6a34}
+.book dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #d9cfba;font-size:.88rem}.book dt{color:#6b665c}.book dd{text-align:right;font-weight:600}
+.book blockquote{font:italic 400 1.12rem/1.55 Fraunces,serif;margin:14px 0 24px}
+.stamps{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px}.stamps span{width:104px;height:104px;border-radius:50%;border:2px double #a8452c;color:#a8452c;display:grid;place-content:center;text-align:center;font:600 .68rem/1.35 Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;rotate:-8deg}.stamps span:nth-child(2){rotate:6deg;border-color:#2f5d7c;color:#2f5d7c}.stamps span:nth-child(3){rotate:-3deg;border-color:#4d6b3c;color:#4d6b3c}.stamps b{font:400 1.3rem Fraunces,serif;display:block}
+.book .close{position:sticky;top:10px;float:right;margin:10px 10px -46px 0;width:36px;height:36px;border-radius:50%;border:1px solid #cdc4b1;background:#fdfaf3;cursor:pointer;z-index:1;font-size:1.1rem}
+.book .small{font-size:.76rem;color:#6b665c;margin-top:18px}
+@media(max-width:600px){.pages{grid-template-columns:1fr}.pages>div{padding:28px 22px}.pages>div+div{border-left:0;border-top:1px dashed #bfb49c}}
+.hero .eyebrow::before{display:none}
+.hero .eyebrow::before{display:none}
+/* the guide, waiting in the corner like a chat head */
+.hello{position:fixed;right:20px;bottom:20px;z-index:21;width:56px;height:56px;padding:0;border-radius:50%;border:1px solid rgba(234,183,98,.55);background:#152c52;cursor:pointer;box-shadow:0 14px 34px -10px rgba(0,0,0,.75);transition:transform .25s,bottom .4s}
+.hello:hover{transform:scale(1.08)}
+.hello .face{display:block;width:100%;height:100%}
+.hello span{position:absolute;right:76px;top:50%;translate:0 -50%;white-space:nowrap;background:#f4efe3;color:#2b2a26;font-size:.82rem;font-weight:700;padding:8px 14px;border-radius:99px;box-shadow:0 8px 20px -10px #000;pointer-events:none;transition:opacity .3s}
+.hello span{opacity:0;background:rgba(14,33,64,.92);color:var(--paper);border:1px solid var(--line);font-weight:500;box-shadow:none}.hello:hover span,.hello:focus-visible span{opacity:1}
+@media(max-width:900px){body:has(.bar.on) .hello{bottom:96px}.hello{right:14px;bottom:14px;width:50px;height:50px}.hello span{right:60px}}
+/* phone fixes */
+.hello.aside{opacity:0;pointer-events:none}
+details{padding:0}summary{padding:20px 0}details[open]{padding-bottom:20px}details p{margin-top:0}.plan-list details[open]{padding-bottom:20px}
+.guide button,.meet button{padding:8px 0;margin-top:0}
+.form input[type=range]{height:32px}
+@media(max-width:600px){.bar{padding:9px 9px 9px 18px;gap:10px}.bar b{font-size:.95rem}.bar span{display:block;font-size:.7rem;line-height:1.35}.bar .btn{padding:11px 16px;font-size:.82rem}
+ #compare table{min-width:0;font-size:.82rem}#compare td,#compare th{padding:11px 6px}#compare th{font-size:1rem}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <a class="logo" href="#top"><svg width="30" height="22" viewBox="0 0 30 22" fill="none" stroke="#e2b36b" stroke-width="1.6"><path d="M1 21 11 4l5 8 4-6 9 15"/></svg>Ridge &amp; Lantern</a>
+  <nav><a href="#choose">Treks</a><a href="#season">When to go</a><a href="#dates">Dates</a><a href="#why">How we walk</a><a class="btn" href="#plan">Plan my trek</a></nav>
+ </div>
+</header>
+
+<div class="hero" id="top">
+ <div class="scene"><img src="photos/calm.jpg" alt="Snow peaks in soft morning light above layers of blue hills"></div>
+ <div class="copy"><div class="wrap">
+  <p class="eyebrow" style="margin:0 0 14px">Private Himalayan journeys · Nepal</p>
+  <h1>Walk where the sky <em>begins.</em></h1>
+  <p>Private and small-group treks with the best lodge on every stop. See each day of your route before you book it.</p>
+  <div class="row"><a class="btn" href="#treks">Explore the routes</a><a class="btn ghost" href="#plan">Build your trip</a></div>
+ </div></div>
+</div>
+
+<main>
+<section id="choose">
+ <div class="wrap">
+  <div class="head rv"><div><p class="eyebrow">Choose your walk</p><h2>Three ways <em>into the hills.</em></h2></div><p>Save the ones you like, put them side by side, or open a route and see it day by day.</p></div>
+  <div class="cards" id="cards"></div>
+  <div id="compare" aria-live="polite"></div>
+ </div>
+</section>
+
+
+
+<section id="treks" style="padding:0 0 20px">
+ <div class="wrap">
+  <div class="head rv"><div><p class="eyebrow">Your trek</p><h2>Everything about<br><em>the walk you choose.</em></h2></div><p>Pick a route. The overview, itinerary, dates and notes below all follow it.</p></div>
+  <div class="tabs" id="tabs"></div>
+  </div>
+</section>
+
+<nav class="sub" id="sub" aria-label="About this trek"><div class="wrap"><a href="#overview">Overview</a><a href="#itinerary">Itinerary</a><a href="#dates">Dates &amp; prices</a><a href="#reviews">Reviews</a><a href="#prepare">Need to know</a><a href="#plan">Book</a><button type="button" data-guide>Your guide</button></div></nav>
+
+<section id="overview">
+ <div class="wrap">
+  <div class="head rv"><div><p class="eyebrow">Overview</p><h2 id="aName"></h2></div><p id="aIntro"></p></div>
+  <dl class="glance rv" id="aGlance"></dl>
+  <div class="about">
+   <article class="box"><h3>Why you'll love it</h3><ul class="why-list" id="aWhy"></ul></article>
+   <article class="box"><h3>What's included</h3><ul><li>A licensed guide and porters</li><li>Lodge beds on every night of the trek</li><li>Meals on the trail</li><li>Trekking permits</li><li>Transport to and from the trailhead</li></ul>
+    <ul class="no"><li>Flights to Nepal and visa</li><li>Travel insurance</li><li>Tips, drinks and your own kit</li></ul></article>
+   <article class="box"><h3>How hard is it?</h3><div class="grade" id="aGrade"></div><p id="aHard"></p>
+    <h4>What you'll eat</h4><p>Dal bhat, the lentil and rice plate that keeps refilling, plus soups, noodles, eggs and porridge. Tell us about any diet needs before you travel.</p></article>
+  </div>
+ </div>
+</section>
+
+<section id="itinerary" style="padding-top:0">
+ <div class="wrap">
+  <div class="head rv"><div><p class="eyebrow">Itinerary</p><h2>Day by day,<br><em>on the real ground.</em></h2></div><p>Press Walk the trek to watch the route unfold, or tap any day.</p></div>
+  <div class="explorer">
+   <div class="stage"><canvas id="mapCv" aria-label="3D terrain with the trek route. Drag to turn it."></canvas>
+    <div class="tag" aria-live="polite"><span id="tDay"></span><b id="tAlt"></b><span id="tName"></span><span id="tKm"></span></div>
+    <span class="note">Real terrain · trails, rivers, glaciers and peaks © OpenStreetMap contributors · camps approximate</span></div>
+   <div class="panel"><div class="facts"><div><b id="fDays"></b><span>Days</span></div><div><b id="fHigh"></b><span>Highest</span></div><div><b id="fGrade"></b><span>Grade</span></div></div><div class="days" id="days"></div></div>
+  </div>
+  <div class="profile"><p>Height through the trek (metres)</p><svg id="chart" viewBox="0 0 1000 170" preserveAspectRatio="none"></svg></div>
+  <div class="plan-list" id="planList"></div>
+ </div>
+</section>
+
+<section id="dates">
+ <div class="wrap">
+  <div class="head rv"><div><p class="eyebrow">Dates &amp; prices</p><h2>Walk with <em>a few others.</em></h2></div><p>Example small-group dates for the trek selected above. Private trips can start on any day.</p></div>
+  <div id="deps"></div>
+  <div class="tiers" id="tiers"></div>
+  <p class="legend">All prices are per person and are examples. A live site would take a deposit through a secure payment provider.</p>
+ </div>
+</section>
+
+<section id="reviews">
+ <div class="wrap">
+  <div class="head rv"><div><p class="eyebrow">Reviews</p><h2>In walkers'<br><em>own words.</em></h2></div><p>These are empty places for the agency's real reviews. Nothing here is made up, so no names or ratings are shown yet.</p></div>
+  <div class="about"><article class="box review"><div class="stars" aria-hidden="true">☆☆☆☆☆</div><p class="quote-slot">A walker's own words go here: what the days felt like, how the guide looked after them, what they would tell a friend.</p><button type="button" class="hello" data-guide aria-label="Meet your guide"><svg class="face" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#152c52"/><circle cx="24" cy="21" r="9" fill="#eab762"/><path d="M14 19c1-8 6-11 10-11s9 3 10 11z" fill="#c4452a"/><circle cx="24" cy="7.5" r="2.5" fill="#f1eadd"/><path d="M8 43c2-9 9-12 16-12s14 3 16 12a24 24 0 0 1-32 0z" fill="#3f6a8a"/></svg><span>Meet your guide</span></button>
+<footer><i>1</i><span><b>Walker's name</b>Country · month walked</span></footer></article><article class="box review"><div class="stars" aria-hidden="true">☆☆☆☆☆</div><p class="quote-slot">A walker's own words go here: what the days felt like, how the guide looked after them, what they would tell a friend.</p><footer><i>2</i><span><b>Walker's name</b>Country · month walked</span></footer></article><article class="box review"><div class="stars" aria-hidden="true">☆☆☆☆☆</div><p class="quote-slot">A walker's own words go here: what the days felt like, how the guide looked after them, what they would tell a friend.</p><footer><i>3</i><span><b>Walker's name</b>Country · month walked</span></footer></article></div>
+ </div>
+</section>
+
+<section id="prepare">
+ <div class="wrap faq">
+  <div class="rv"><p class="eyebrow">Need to know</p><h2>Before <em>you come.</em></h2></div>
+  <div>
+   <details><summary>Do I need a visa?</summary><p>Most visitors can get a tourist visa on arrival in Kathmandu, but rules differ by nationality. Check with your Nepali embassy before you fly.</p></details>
+   <details><summary>Which permits are needed?</summary><p>Each of these routes needs a park or conservation area permit. They are included in the price; you send us a passport copy and photo.</p></details>
+   <details><summary>How fit do I need to be?</summary><p>You should be comfortable walking five to seven hours with a light day pack, several days in a row. Training with stairs and hills for two or three months helps a lot.</p></details>
+   <details><summary>What about altitude sickness?</summary><p>It can affect anyone, however fit. Climbing slowly and resting lowers the risk. Headache, nausea or dizziness should be reported to the guide at once, and going down is the main remedy. Ask a doctor before you travel.</p></details>
+   <details><summary>Do I need insurance?</summary><p>Yes, arrange cover that includes trekking at your highest altitude and helicopter evacuation.</p></details>
+   <details><summary>What should I pack?</summary><p>Broken-in boots, warm layers, a down jacket, rain shell, sun protection and a reusable water bottle. A live site would offer a full checklist to download.</p></details>
+   <details><summary>Money, power and phone signal</summary><p>Carry Nepali rupees in cash for extras. Lodges usually charge for hot water, charging and Wi-Fi, and signal comes and goes higher up.</p></details>
+   <details><summary>What if the weather changes my plans?</summary><p>Mountain flights and passes can be delayed. Keep a spare day or two before your flight home.</p></details>
+   <details><summary>How do booking and cancelling work?</summary><p>The agency's own deposit, payment and cancellation terms go here.</p></details>
+  </div>
+ </div>
+</section>
+
+<section id="season" style="padding-top:0">
+ <div class="wrap">
+  <div class="head rv"><div><p class="eyebrow">When to go</p><h2>Two seasons <em>shine.</em></h2></div><p>Spring brings rhododendron forests. Autumn brings the clearest mountain views. Winter and monsoon are possible on some routes, with care.</p></div>
+  <div class="months" id="months"></div>
+  <p class="legend">Gold months are the usual best time for these three routes. Weather in the mountains can change on any day.</p>
+ </div>
+</section>
+
+<section id="stay" style="padding-top:0">
+ <div class="wrap">
+  <div class="head rv"><div><p class="eyebrow">The evenings</p><h2>Earn the view.<br><em>Keep the comfort.</em></h2></div><p>Lodge standards fall as the path climbs. A good operator says so plainly, and books the best there is at each height.</p></div>
+  <div class="stays">
+   <article class="rv"><img src="photos/lower.jpg" loading="lazy" alt="Village houses below snow mountains"><span>Lower valleys</span><h3>Mountain lodges</h3><p>Private bathroom, hot shower, warm bedding and a proper dinner table where the valley has them.</p></article>
+   <article class="rv"><img src="photos/middle.jpg" loading="lazy" alt="A small village on a mountainside"><span>Middle heights</span><h3>Selected lodges</h3><p>The best available rooms, booked ahead, with a heated dining room to gather in.</p></article>
+   <article class="rv"><img src="photos/high.jpg" loading="lazy" alt="A rocky snow-covered mountain"><span>High camps</span><h3>Honest simplicity</h3><p>Small warm-blanket rooms near the top. Down sleeping bags and hot water bottles make the difference.</p></article>
+  </div>
+ </div>
+</section>
+
+<div class="band"><img src="photos/bridge.jpg" loading="lazy" alt="Walkers crossing a rope bridge on a mountain trail"><div><div class="wrap rv"><h2>The path is <em>part of it.</em></h2></div></div></div>
+
+
+<section class="why" id="why">
+ <div class="wrap">
+  <div class="head rv"><div><p class="eyebrow">How we walk</p><h2>Slow is <em>the point.</em></h2></div><p>Height is the part of a Himalayan trek that no one should rush.</p></div>
+  <div class="cols">
+   <article class="rv"><b>1</b><h3>Rest days built in</h3><p>Longer high routes keep days to adjust to the thin air before climbing further.</p></article>
+   <article class="rv"><b>2</b><h3>Guide beside you</h3><p>A guide walks with the group, watches how everyone is doing and sets the pace.</p></article>
+   <article class="rv"><b>3</b><h3>Fair loads</h3><p>Porters carry a sensible weight, with proper shoes, warm layers and a bed each night.</p></article>
+   <article class="rv"><b>4</b><h3>Clear prices</h3><p>You see what is included and what is not before you pay anything.</p></article>
+  </div>
+ </div>
+</section>
+
+
+<section id="contact" style="padding-bottom:0">
+ <div class="wrap">
+  <div class="head rv"><div><p class="eyebrow">Talk to us</p><h2>Ask a <em>real person.</em></h2></div><p>The agency's own details go in these three places.</p></div>
+  <div class="about"><article class="box"><h3>WhatsApp</h3><p>+977 number of the agency</p></article><article class="box"><h3>Email</h3><p>hello@the-agency-domain</p></article><article class="box"><h3>Office</h3><p>Street address, Kathmandu or Pokhara, with opening hours</p></article></div>
+ </div>
+</section>
+
+<section id="plan">
+ <div class="wrap">
+  <div class="head rv"><div><p class="eyebrow">Plan your trek</p><h2>Your trip, <em>in a minute.</em></h2></div><p>Change anything and the estimate updates at once. Prices here are examples only.</p></div>
+  <div class="planner">
+   <form class="form" id="form">
+    <label for="pTrek">Trek</label><select id="pTrek"></select>
+    <label for="pMonth">Month</label><select id="pMonth"></select>
+    <label for="pPeople">Walkers: <span id="nPeople">2</span></label><input id="pPeople" type="range" min="1" max="12" value="2">
+    <label for="pStyle">Comfort</label><select id="pStyle"><option value="1">Signature</option><option value="1.3">Private</option><option value="1.6">Private + helicopter return</option></select>
+    <label for="pName">Your name</label><input id="pName" type="text" required autocomplete="name">
+    <button class="btn" type="submit">Request this trip</button>
+    <p id="msg" role="status"></p>
+   </form>
+   <div class="quote">
+    <div><p class="eyebrow">Estimate per person</p><div class="price" id="price"></div></div>
+    <ul><li><span>Trek</span><b id="qTrek"></b></li><li><span>Length</span><b id="qDays"></b></li><li><span>Month</span><b id="qMonth"></b></li><li><span>Group total</span><b id="qTotal"></b></li><li><span>Usually included</span><b>Guide, porter, lodging, meals</b></li><li><span>Usually extra</span><b>Flights to Nepal, insurance</b></li></ul>
+    <div class="meet"><svg class="face" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#152c52"/><circle cx="24" cy="21" r="9" fill="#eab762"/><path d="M14 19c1-8 6-11 10-11s9 3 10 11z" fill="#c4452a"/><circle cx="24" cy="7.5" r="2.5" fill="#f1eadd"/><path d="M8 43c2-9 9-12 16-12s14 3 16 12a24 24 0 0 1-32 0z" fill="#3f6a8a"/></svg><div><b>“I'll meet you in Kathmandu.”</b><span>Your guide · name and photo to come from the agency</span><button type="button" data-guide>Open their logbook</button></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<div class="bar" id="bar"><div><b id="bName"></b><span id="bFrom"></span></div><a class="btn" href="#plan">Plan this trek</a></div>
+
+<footer><div class="wrap"><span class="serif" style="font-size:1.3rem;color:var(--paper)">Ridge &amp; Lantern</span><span>Sample website. The agency is made up, prices are examples and the form sends nothing. Photos from Unsplash show the region in general, not particular lodges. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Elevation: <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a> (SRTM and others).</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const TREKS=[
+ {name:"Everest Base Camp",sub:"Khumbu · 12 days",grade:"Hard",price:3600,seed:3,days:[
+  ["Fly to Lukla, walk to Phakding",2610],["Namche Bazaar",3440],["Rest and adjust in Namche",3440],["Tengboche",3860],["Dingboche",4410],["Rest and adjust in Dingboche",4410],["Lobuche",4940],["Everest Base Camp",5364],["Kala Patthar, down to Pheriche",5545],["Namche Bazaar",3440],["Lukla",2860],["Fly to Kathmandu",1400]]},
+ {name:"Annapurna Base Camp",sub:"Sanctuary · 8 days",grade:"Moderate",price:2400,seed:11,days:[
+  ["Pokhara to Ghandruk",1940],["Chhomrong",2170],["Bamboo",2310],["Deurali",3230],["Annapurna Base Camp",4130],["Down to Bamboo",2310],["Jhinu hot springs",1780],["Return to Pokhara",820]]},
+ {name:"Langtang Valley",sub:"Near Kathmandu · 8 days",grade:"Moderate",price:2200,seed:23,days:[
+  ["Drive to Syabrubesi",1550],["Lama Hotel",2480],["Langtang village",3430],["Kyanjin Gompa",3870],["Climb Tserko Ri, sleep in Kyanjin",4984],["Down to Lama Hotel",2480],["Syabrubesi",1550],["Drive to Kathmandu",1400]]}
+];
+const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const SCORE=[35,45,80,95,75,30,22,28,72,100,92,48], BEST=[2,3,4,8,9,10];
+let cur=0,day=0,onDay=()=>{},onTrek=()=>{};
+const num=n=>n.toLocaleString("en-US");
+
+$("#tabs").innerHTML=TREKS.map((t,i)=>`<button type="button" data-i="${i}"><b>${t.name}</b><span>${t.sub}</span></button>`).join("");
+$("#months").innerHTML=MONTHS.map((m,i)=>`<div class="${BEST.includes(i)?"best":""}"><i style="height:${SCORE[i]}%"></i><span>${m}</span></div>`).join("");
+$("#pTrek").innerHTML=TREKS.map((t,i)=>`<option value="${i}">${t.name}</option>`).join("");
+$("#pMonth").innerHTML=MONTHS.map((m,i)=>`<option value="${i}" ${i===9?"selected":""}>${m}</option>`).join("");
+
+function chart(){
+ const d=TREKS[cur].days,x=i=>30+i*940/(d.length-1),y=a=>150-(a/6000)*135;
+ const line=d.map((p,i)=>`${i?"L":"M"}${x(i)} ${y(p[1])}`).join("");
+ $("#chart").innerHTML=`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e2b36b" stop-opacity=".38"/><stop offset="1" stop-color="#e2b36b" stop-opacity="0"/></linearGradient></defs>
+ ${[2000,4000,6000].map(a=>`<line x1="30" x2="970" y1="${y(a)}" y2="${y(a)}" stroke="#ffffff14" vector-effect="non-scaling-stroke"/><text x="0" y="${y(a)+4}" fill="#9aa6b5" font-size="11">${a/1000}k</text>`).join("")}
+ <path d="${line}L970 150L30 150Z" fill="url(#g)"/><path d="${line}" fill="none" stroke="#e2b36b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+ <line x1="${x(day)}" x2="${x(day)}" y1="${y(d[day][1])}" y2="150" stroke="#f1eadd" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>
+ <path d="M${x(day)} ${y(d[day][1])}h.01" stroke="#f1eadd" stroke-width="11" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+ ${d.map((p,i)=>`<rect data-d="${i}" x="${x(i)-470/(d.length-1)}" y="0" width="${940/(d.length-1)}" height="170" fill="transparent" style="cursor:pointer"/>`).join("")}`;
+}
+function setDay(i){
+ day=i;const p=TREKS[cur].days[i];
+ $("#tDay").textContent="Day "+(i+1);$("#tAlt").textContent=num(p[1])+" m";$("#tName").textContent=p[0];
+ const box=$("#days");[...box.children].forEach((b,j)=>b.setAttribute("aria-current",j===i));
+ const b=box.children[i];
+ if(b.offsetTop<box.scrollTop||b.offsetTop+b.offsetHeight>box.scrollTop+box.clientHeight)box.scrollTop=b.offsetTop-box.clientHeight/2;
+ chart();onDay();
+}
+function setTrek(i){
+ cur=i;const t=TREKS[i];
+ [...$("#tabs").children].forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
+ $("#fDays").textContent=t.days.length;$("#fHigh").textContent=num(Math.max(...t.days.map(d=>d[1])))+" m";$("#fGrade").textContent=t.grade;
+ $("#days").innerHTML=t.days.map((d,j)=>`<button type="button" data-d="${j}"><i>${j+1}</i><span>${d[0]}<em>${j?(d[1]>t.days[j-1][1]?"↑ "+num(d[1]-t.days[j-1][1])+" m":d[1]<t.days[j-1][1]?"↓ "+num(t.days[j-1][1]-d[1])+" m":"Rest and adjust"):"Start"}</em></span><small>${num(d[1])} m</small></button>`).join("");
+ $("#days").scrollTop=0;onTrek();setDay(0);deps();about();details();
+}
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(b){setTrek(+b.dataset.i);$("#pTrek").value=b.dataset.i;quote();}};
+$("#days").onclick=e=>{const b=e.target.closest("button");if(b)setDay(+b.dataset.d);};
+$("#chart").onclick=e=>{if(e.target.dataset.d)setDay(+e.target.dataset.d);};
+
+const PICS=[["photos/hero.jpg","Ama Dablam on the Everest route",80],["photos/card-abc.jpg","Morning sun on a high snow wall",60],["photos/lower.jpg","Village houses below snow mountains",60]];
+const picked=new Set();
+$("#cards").innerHTML=TREKS.map((t,i)=>`<article class="card"><figure><img src="${PICS[i][0]}" alt="${PICS[i][1]}" loading="lazy"><button type="button" class="save" data-save aria-pressed="false" aria-label="Save ${t.name}">♡</button></figure>
+ <div><div class="chips"><span>${t.days.length} days</span><span>${t.grade}<i class="level" style="--l:${PICS[i][2]}%"></i></span></div>
+ <h3>${t.name}</h3><p class="from">from <b>$${num(t.price)}</b></p>
+ <div class="acts"><button type="button" class="btn" data-open="${i}">See the route</button><button type="button" class="btn ghost" data-cmp="${i}" aria-pressed="false">+ Compare</button></div></div></article>`).join("");
+$("#cards").onclick=e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if("save" in b.dataset){const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);b.textContent=on?"♥":"♡";return;}
+ if("open" in b.dataset){const i=+b.dataset.open;setTrek(i);$("#pTrek").value=i;quote();$("#treks").scrollIntoView();return;}
+ const i=+b.dataset.cmp;picked.has(i)?picked.delete(i):picked.add(i);
+ b.setAttribute("aria-pressed",picked.has(i));b.textContent=picked.has(i)?"✓ Comparing":"+ Compare";
+ const list=[...picked].sort().map(k=>TREKS[k]),row=(n,f)=>`<tr><td>${n}</td>${list.map(t=>`<td>${f(t)}</td>`).join("")}</tr>`;
+ $("#compare").innerHTML=!list.length?"":list.length<2?'<p style="color:var(--muted)">Pick one more trek to compare.</p>':
+  `<table><tr><th></th>${list.map(t=>`<th>${t.name}</th>`).join("")}</tr>${row("Days",t=>t.days.length)}${row("Highest point",t=>num(Math.max(...t.days.map(d=>d[1])))+" m")}${row("Grade",t=>t.grade)}${row("Price from",t=>"$"+num(t.price))}</table>`;
+};
+
+const WHY=[["Stand at Everest Base Camp, 5,364 m","Look straight at Everest from Kala Patthar","Sleep in Namche, the Sherpa market town"],
+ ["Walk into a bowl of high snow peaks","Wake under Machhapuchhare, the fishtail mountain","Soak in the Jhinu hot springs on the way down"],
+ ["Reach the hills by road, with no mountain flight","Spend nights by the monastery at Kyanjin","Climb Tserko Ri for a wide view at 4,984 m"]];
+function about(){
+ const t=TREKS[cur],level=t.grade==="Hard"?4:3;
+ $("#aName").innerHTML=t.name.replace(/ (\S+)$/,' <em>$1.</em>');
+ $("#aWhy").innerHTML=WHY[cur].map(w=>`<li>${w}</li>`).join("");
+ $("#aGrade").innerHTML=[1,2,3,4,5].map(n=>`<i class="${n<=level?"on":""}"></i>`).join("");
+ $("#aHard").textContent=`Level ${level} of 5, ${t.grade.toLowerCase()}. ${level>3?"Long days and thin air. Train for a few months before you come.":"Steady hill walking for several hours a day. A good level of everyday fitness helps."}`;
+ $("#bName").textContent=t.name;$("#bFrom").textContent=`${t.days.length} days · from $${num(t.price)}`;
+}
+
+const INTRO=["The classic walk into the Khumbu: Sherpa towns, old monasteries and the foot of the highest mountain on earth.",
+ "A shorter climb through terraced villages and forest into a ring of high peaks known as the Annapurna Sanctuary.",
+ "A quieter valley north of Kathmandu, with forest, yak pasture and a monastery village under Langtang Lirung."];
+const NOTES=[d=>/Fly to Lukla/.test(d)?"A short mountain flight, then an easy first walk along the river.":/Rest/.test(d)?"A day to let your body adjust: a short climb, then back down to sleep.":/Fly to Kath/.test(d)?"Fly back to Kathmandu.":/Drive|Return to Pokhara/.test(d)?"A travel day by road.":null];
+function details(){
+ const t=TREKS[cur],hi=Math.max(...t.days.map(d=>d[1]));
+ $("#aIntro").textContent=INTRO[cur];
+ $("#aGlance").innerHTML=[["Length",t.days.length+" days"],["Highest point",num(hi)+" m"],["Grade",t.grade],["Group size","1 to 12"],["Best months","Mar–May, Sep–Nov"],["From","$"+num(t.price)]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+ $("#planList").innerHTML=t.days.map((d,j)=>{const c=j?d[1]-t.days[j-1][1]:0,move=c>0?"Climb "+num(c)+" m":c<0?"Descend "+num(-c)+" m":"";
+  const text=NOTES[0](d[0])||(c>0?"An uphill day, walked slowly with breaks for tea and lunch.":c<0?"Mostly downhill, with thicker air at every step.":"An easy day on the trail.");
+  return `<details><summary><i>Day ${j+1}</i><span>${d[0]}</span><small>${num(d[1])} m${move?" · "+move.toLowerCase():""}</small></summary><p>${text}</p><button type="button" class="btn ghost" data-d="${j}">Show this day on the map</button></details>`;}).join("");
+ $("#tiers").innerHTML=[["Signature",1,"The best lodge on each stop, with a small group."],["Private",1.3,"Your own dates, guide and pace."],["Private with helicopter return",1.6,"Walk up, then fly back from high ground."]].map(([n,k,s])=>`<article class="box"><h3>${n}</h3><b>$${num(Math.round(t.price*k/10)*10)}</b><p>${s}</p></article>`).join("");
+}
+$("#planList").onclick=e=>{const d=e.target.dataset.d;if(d===undefined)return;setDay(+d);$(".stage").scrollIntoView({block:"center"});};
+
+function deps(){
+ const t=TREKS[cur],f=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+ $("#deps").innerHTML=[[2027,2,14],[2027,3,11],[2027,9,3],[2027,9,24]].map(([y,m,d])=>{const a=new Date(y,m,d),b=new Date(y,m,d+t.days.length-1);
+  return `<div class="dep"><b>${f(a)} – ${f(b)} ${y}</b><span>${t.name} · ${t.days.length} days</span><span>from $${num(t.price)} per person</span><a class="btn ghost" href="#plan" data-m="${m}">Enquire</a></div>`;}).join("");
+}
+$("#deps").onclick=e=>{const m=e.target.dataset.m;if(m){$("#pTrek").value=cur;$("#pMonth").value=m;quote();}};
+function quote(){
+ const t=TREKS[+$("#pTrek").value],n=+$("#pPeople").value,m=+$("#pMonth").value;
+ const each=Math.round(t.price*+$("#pStyle").value*(n>=8?.88:n>=4?.93:1)/10)*10;
+ $("#nPeople").textContent=n;$("#price").textContent="$"+num(each);
+ $("#qTrek").textContent=t.name;$("#qDays").textContent=t.days.length+" days";
+ $("#qMonth").textContent=MONTHS[m]+(BEST.includes(m)?" · good season":" · off season");
+ $("#qTotal").textContent="$"+num(each*n);$("#msg").textContent="";
+}
+$("#form").addEventListener("input",quote);
+$("#form").onsubmit=e=>{e.preventDefault();$("#msg").textContent=`Thank you, ${$("#pName").value.trim()}. This is a sample, so nothing was sent. On a live site the request reaches the agency.`;};
+
+/* the front photo leans very slightly with the cursor */
+const hero=$(".hero"),shot=$(".scene img");
+let mx=0,my=0,sx=0,sy=0,moving=false;
+function glide(){
+ sx+=(mx-sx)*.05;sy+=(my-sy)*.05;shot.style.translate=`${(-sx*hero.clientWidth*.018).toFixed(1)}px ${(-sy*8).toFixed(1)}px`;
+ moving=Math.abs(mx-sx)+Math.abs(my-sy)>.002;if(moving)requestAnimationFrame(glide);
+}
+function aimAt(x,y){mx=x;my=y;if(!moving){moving=true;requestAnimationFrame(glide);}}
+hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();aimAt((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1);});
+hero.addEventListener("pointerleave",()=>aimAt(0,0));
+
+/* booking bar: shows once the front photo is passed, hides over the planner */
+let pastHero=false,atPlan=false,atMap=false;
+const bar=()=>$("#bar").classList.toggle("on",pastHero&&!atPlan&&!atMap);
+new IntersectionObserver(e=>{atMap=e[0].isIntersecting;bar();}).observe($(".explorer"));
+new IntersectionObserver(e=>{pastHero=!e[0].isIntersecting;bar();}).observe($(".hero"));
+new IntersectionObserver(e=>{atPlan=e[0].isIntersecting;bar();}).observe($("#plan"));
+
+/* the trek menu lights up the part being read */
+const links=[...document.querySelectorAll(".sub a")];
+const TAB={treks:"overview",contact:"plan"};
+new IntersectionObserver(e=>$(".hello").classList.toggle("aside",e[0].isIntersecting),{rootMargin:"-25% 0px -25% 0px"}).observe($(".planner"));
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const id=TAB[e.target.id]||e.target.id;links.forEach(a=>{const on=a.hash==="#"+id;a.classList.toggle("on",on);if(on&&innerWidth<600){const box=a.parentNode;box.scrollTo({left:a.offsetLeft-box.clientWidth/2+a.offsetWidth/2});}});}),{rootMargin:"-30% 0px -65% 0px"});
+document.querySelectorAll("section[id]").forEach(s=>spy.observe(s));
+
+const hd=$("header"),onScroll=()=>{hd.classList.toggle("solid",scrollY>40);document.body.classList.toggle("away",scrollY>innerHeight*.5);document.body.style.setProperty("--bd",(Math.max(0,Math.min(1,(scrollY-innerHeight*.9)/(innerHeight*1.6)))*(innerWidth<600?.34:.4)).toFixed(3));$("#sub").style.top=hd.offsetHeight+"px";};
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
+/* ---------- the relief model: real terrain, trails, rivers and glaciers ---------- */
+const MAPS=["everest","annapurna","langtang"],EXAG=1.45;
+async function heights(src){
+ const bmp=await createImageBitmap(await (await fetch(src)).blob(),{colorSpaceConversion:"none",premultiplyAlpha:"none"});
+ const c=document.createElement("canvas");c.width=bmp.width;c.height=bmp.height;
+ const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(bmp,0,0);
+ const d=x.getImageData(0,0,c.width,c.height).data,m=new Float32Array(c.width*c.height);
+ for(let i=0;i<m.length;i++)m[i]=d[i*4]*256+d[i*4+1]+d[i*4+2]/256-32768;
+ return {w:c.width,h:c.height,m};
+}
+const VERT=`attribute vec2 light;varying vec3 P,N3;varying vec2 U,Li;
+ void main(){U=uv;P=position;N3=normal;Li=light;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+const FRAG=`uniform sampler2D ink;uniform float unit,base;varying vec3 P,N3;varying vec2 U,Li;
+ float hash(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453);}
+ float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+ float contour(float a,float step_,float width){float d=abs(fract(a/step_+.5)-.5)/fwidth(a/step_);return 1.-smoothstep(0.,width,d);}
+ void main(){
+  vec3 n=normalize(N3);float alt=P.y*unit+base,g=noise(P.xz*9.)*.6+noise(P.xz*23.)*.4,steep=1.-n.y;
+  /* hand-tinted map colours, low to high */
+  vec3 col=vec3(.53,.62,.49);
+  col=mix(col,vec3(.66,.69,.53),smoothstep(2200.,3300.,alt));
+  col=mix(col,vec3(.80,.73,.58),smoothstep(3500.,4400.,alt));
+  col=mix(col,vec3(.80,.76,.71),smoothstep(4500.,5200.,alt));
+  col=mix(col,vec3(.64,.60,.59),smoothstep(.2,.48,steep+(g-.5)*.16)*smoothstep(3300.,4600.,alt));
+  float snow=smoothstep(5250.,5850.,alt+(g-.5)*500.)*(1.-smoothstep(.42,.68,steep+(g-.5)*.2));
+  col=mix(col,vec3(.96,.965,.97),snow);
+  col*=.965+.07*g;
+  /* light from the north-west, the map maker's convention, with cool shadows */
+  vec3 sun=normalize(vec3(-.62,.62,-.48)),fill=normalize(vec3(-.9,.5,.3));
+  float d=max(dot(n,sun),0.)*.75+max(dot(n,fill),0.)*.25;d*=mix(.62,1.,Li.x);
+  col*=mix(vec3(.50,.56,.72),vec3(1.10,1.05,.97),smoothstep(0.,.82,d));
+  col*=Li.y;
+  float ink1=contour(alt,200.,1.)*.20,ink2=contour(alt,1000.,1.4)*.38;
+  col=mix(col,mix(vec3(.38,.28,.20),vec3(.36,.46,.60),snow),max(ink1,ink2));
+  vec4 k=texture2D(ink,U);col=mix(col,k.rgb*mix(.82,1.04,d),k.a);
+  gl_FragColor=vec4(col,1.);
+ }`;
+/* the cut edge of the block shows bands like layers of rock */
+const SIDE_FRAG=`uniform float unit,base;varying vec3 P,N3;varying vec2 U,Li;
+ void main(){float alt=P.y*unit+base;float band=fract(alt/500.);
+  vec3 col=mix(vec3(.45,.37,.31),vec3(.68,.58,.47),clamp((alt-500.)/5000.,0.,1.));
+  col*=.93+.07*step(.5,band);col*=abs(N3.x)>.5?.82:1.;
+  gl_FragColor=vec4(col,1.);}`;
+function start3D(){
+ const canvas=$("#mapCv"),stage=canvas.parentNode,calm=matchMedia("(prefers-reduced-motion: reduce)").matches,cache={};
+ const R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,1.8));
+ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.5,400);
+ const layer=document.createElement("div");layer.className="labels";stage.appendChild(layer);
+ const tools=document.createElement("div");tools.className="tools";
+ tools.innerHTML='<button type="button" data-a="play">▶ Walk the trek</button><button type="button" data-a="all">Overview</button><button type="button" data-a="in" aria-label="Zoom in">+</button><button type="button" data-a="out" aria-label="Zoom out">−</button>';
+ stage.appendChild(tools);
+ let map=null,want=0,zoom=1,overview=true,yaw=0,tilt=0,down=null,seen=false,w=0,h=0,walkT=1,timer=0,dirty=true;
+ const look=new THREE.Vector3(),goal=new THREE.Vector3(),v=new THREE.Vector3();let far=60,elev=.95,fresh=true;
+
+ async function build(i){
+  const [data,dem]=await Promise.all([fetch("maps/"+MAPS[i]+".json").then(r=>r.json()),heights("maps/"+MAPS[i]+"-dem.png")]);
+  const aspect=dem.w/dem.h,SX=aspect>=1?32:32*aspect,SZ=SX/aspect,unit=data.ground/SX;
+  const metres=(u,t)=>{const x=Math.max(0,Math.min(.99999,u))*(dem.w-1),y=Math.max(0,Math.min(.99999,t))*(dem.h-1),a=x|0,b=y|0,fx=x-a,fy=y-b,m=dem.m,s=dem.w;
+   return (m[b*s+a]*(1-fx)+m[b*s+a+1]*fx)*(1-fy)+(m[(b+1)*s+a]*(1-fx)+m[(b+1)*s+a+1]*fx)*fy;};
+  let low=1e9;for(const q of dem.m)if(q<low)low=q;
+  const base=low-700,yAt=(u,t)=>(metres(u,t)-base)/unit*EXAG;
+  const on=(u,t,up=0)=>new THREE.Vector3((u-.5)*SX,yAt(u,t)+up,(t-.5)*SZ);
+  const NX=Math.min(620,dem.w-1),NZ=Math.round(NX/aspect);
+  const geo=new THREE.PlaneGeometry(SX,SZ,NX,NZ);geo.rotateX(-Math.PI/2);
+  const p=geo.attributes.position,uvs=geo.attributes.uv,li=new Float32Array(p.count*2);
+  for(let k=0;k<p.count;k++)p.setY(k,yAt(p.getX(k)/SX+.5,p.getZ(k)/SZ+.5));
+  geo.computeVertexNormals();
+  /* baked into each point: is a ridge shading it, and does it sit down in a valley */
+  const sx=-.62,sy=.62,sz=-.48,flat=Math.hypot(sx,sz);
+  for(let k=0;k<p.count;k++){const x=p.getX(k),y=p.getY(k),z=p.getZ(k);let lit=1,around=0;
+   for(let s=.12;s<5&&lit>0;s*=1.22){const gap=y+sy/flat*s-yAt((x+sx/flat*s)/SX+.5,(z+sz/flat*s)/SZ+.5);lit=Math.min(lit,Math.max(0,gap/(.12*s)+.75));}
+   for(let a=0;a<8;a++)around+=yAt((x+Math.cos(a*.785)*.8)/SX+.5,(z+Math.sin(a*.785)*.8)/SZ+.5);
+   li[k*2]=lit;li[k*2+1]=1+Math.max(-.2,Math.min(.07,(y-around/8)*.28));}
+  geo.setAttribute("light",new THREE.BufferAttribute(li,2));
+
+  const ink=document.createElement("canvas");ink.width=Math.round(aspect>=1?2048:2048*aspect);ink.height=Math.round(ink.width/aspect);
+  const tex=new THREE.CanvasTexture(ink);tex.anisotropy=R.capabilities.getMaxAnisotropy();tex.minFilter=THREE.LinearFilter;tex.generateMipmaps=false;
+  const uniforms={ink:{value:tex},unit:{value:unit/EXAG},base:{value:base}};
+  const group=new THREE.Group();
+  group.add(new THREE.Mesh(geo,new THREE.ShaderMaterial({uniforms,vertexShader:VERT,fragmentShader:FRAG,extensions:{derivatives:true}})));
+  const side=new THREE.ShaderMaterial({uniforms,vertexShader:VERT,fragmentShader:SIDE_FRAG,side:THREE.DoubleSide});
+  for(const [from,to,nx,nz] of [[[0,0],[1,0],0,-1],[[1,0],[1,1],1,0],[[1,1],[0,1],0,1],[[0,1],[0,0],-1,0]]){
+   const pos=[],nor=[],idx=[],n=300;
+   for(let k=0;k<=n;k++){const u=from[0]+(to[0]-from[0])*k/n,t=from[1]+(to[1]-from[1])*k/n,q=on(u,t);pos.push(q.x,q.y,q.z,q.x,0,q.z);nor.push(nx,0,nz,nx,0,nz);if(k<n){const a=k*2;idx.push(a,a+1,a+2,a+2,a+1,a+3);}}
+   const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setAttribute("normal",new THREE.Float32BufferAttribute(nor,3));g.setIndex(idx);group.add(new THREE.Mesh(g,side));}
+  /* soft shadow under the block */
+  const sh=document.createElement("canvas");sh.width=sh.height=256;const sc=sh.getContext("2d"),gr=sc.createRadialGradient(128,128,40,128,128,128);
+  gr.addColorStop(0,"rgba(40,32,24,.42)");gr.addColorStop(1,"rgba(40,32,24,0)");sc.fillStyle=gr;sc.fillRect(0,0,256,256);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(SX*1.45,SZ*1.45),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sh),transparent:true,depthWrite:false}));
+  floor.rotation.x=-Math.PI/2;floor.position.set(.5,-.05,.8);group.add(floor);
+  const walker=new THREE.Group();
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.19,24,18),new THREE.MeshBasicMaterial({color:0xc4452a}));head.position.y=.5;walker.add(head);
+  const stem=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.5,8),new THREE.MeshBasicMaterial({color:0x3a2a22}));stem.position.y=.25;walker.add(stem);
+  group.add(walker);
+  const camps=data.camps.map(c=>c&&on(c[0],c[1],.05));
+  const days=TREKS[i].days,high=days.reduce((m,d,j)=>d[1]>days[m][1]?j:m,0);
+  return {data,ink,tex,group,walker,on,camps,high,days,SX,SZ,metres};
+ }
+ /* rivers, glaciers and the route are drawn flat, then wrapped over the terrain */
+ function paint(){
+  const {data,ink,tex}=map,c=ink.getContext("2d"),W=ink.width,H=ink.height,px=W/2048;
+  const trace=l=>{c.beginPath();l.forEach(([u,v_],k)=>c[k?"lineTo":"moveTo"](u*W,v_*H));};
+  c.clearRect(0,0,W,H);c.lineCap=c.lineJoin="round";
+  c.fillStyle="rgba(214,232,240,.82)";c.strokeStyle="rgba(120,160,185,.55)";c.lineWidth=1.4*px;
+  data.glaciers.forEach(l=>{trace(l);c.fill();c.stroke();});
+  c.fillStyle="#7fb0c4";data.water.forEach(l=>{trace(l);c.fill();});
+  c.strokeStyle="rgba(86,141,171,.9)";c.lineWidth=3.2*px;data.rivers.forEach(l=>{trace(l);c.stroke();});
+  const stroke=(l,color,width,dash=[])=>{c.strokeStyle=color;c.lineWidth=width*px;c.setLineDash(dash.map(d=>d*px));trace(l);c.stroke();c.setLineDash([]);};
+  data.legs.forEach((l,k)=>{if(l&&k>day){stroke(l.line,"rgba(255,252,244,.85)",7);stroke(l.line,"#6e4a38",3.2,[9,9]);}});
+  data.legs.forEach((l,k)=>{if(l&&k<=day){stroke(l.line,"#fffaf0",10);stroke(l.line,k===day?"#c4452a":"#dd8152",5.5);}});
+  c.fillStyle="#fffaf0";c.strokeStyle="#4a3427";c.lineWidth=3*px;
+  [data.start,...data.camps.filter(Boolean)].forEach(([u,v_])=>{c.beginPath();c.arc(u*W,v_*H,9*px,0,7);c.fill();c.stroke();});
+  tex.needsUpdate=true;
+ }
+ const short=s=>s.replace(/^(Fly to|Drive to|Walk to|Down to|Return to|Rest and adjust in|Pokhara to|Climb) /,"").split(",")[0];
+ function labels(){
+  layer.innerHTML="";map.tags=[];const names=new Set();
+  const add=(cls,html,at,rank,go)=>{const el=document.createElement(go!=null?"button":"div");if(go!=null){el.type="button";el.onclick=()=>setDay(go);}el.className=cls;el.innerHTML=html;layer.appendChild(el);map.tags.push({el,at,rank});};
+  const stop=(j,cls,rank)=>{const at=map.camps[j],n=short(map.days[j][0]);if(!at||names.has(n))return;names.add(n);add("camp "+cls,n,at,rank,j);};
+  stop(day,"now",0);stop(map.high,"high",1);
+  map.days.forEach((d,j)=>stop(j,"",3+(overview?0:Math.abs(j-day)*.1)));
+  map.data.peaks.forEach(k=>add("peak",`<i></i><b>${k.n}</b><span>${num(k.e)} m</span>`,map.on(k.p[0],k.p[1],.12),k.e>8000?2:4-k.e/10000));
+  map.tags.sort((a,b)=>a.rank-b.rank);dirty=true;
+ }
+ function info(){
+  const leg=map.data.legs[day],d=map.days,climb=day?d[day][1]-d[day-1][1]:0;
+  $("#tKm").textContent=leg?`about ${leg.km} km on foot${climb?" · "+(climb>0?"↑ ":"↓ ")+num(Math.abs(climb))+" m":""}`:(/Fly|Drive|Pokhara|Ghandruk/.test(d[day][0])?"travel day":"rest day");
+ }
+ function show(){paint();labels();info();walkT=0;}
+ onTrek=async()=>{
+  const i=cur;want=i;fresh=true;overview=true;zoom=1;yaw=0;tilt=0;stop();
+  if(map)scene.remove(map.group);map=null;layer.innerHTML="";$("#tKm").textContent="";stage.classList.add("busy");
+  try{
+   const m=await (cache[i]||(cache[i]=build(i)));
+   if(want!==i)return;
+   map=m;scene.add(m.group);stage.classList.remove("busy");show();
+  }catch(err){delete cache[i];stage.classList.remove("busy");console.warn("Map could not load",err);$(".note").textContent="The 3D map could not load. The day list and height chart still work.";}
+ };
+ onDay=()=>{if(!map)return;overview=false;show();};
+ const stop=()=>{clearInterval(timer);timer=0;tools.firstChild.textContent="▶ Walk the trek";};
+ function play(){
+  if(timer)return stop();
+  setDay(0);tools.firstChild.textContent="❚❚ Pause";
+  timer=setInterval(()=>{if(day>=map.days.length-1){stop();overview=true;labels();return;}setDay(day+1);},5200);
+ }
+ tools.onclick=e=>{const a=e.target.dataset.a;if(!a||!map)return;
+  if(a==="play")play();else if(a==="all"){stop();overview=true;zoom=1;yaw=0;tilt=0;labels();}
+  else zoom=Math.max(.45,Math.min(1.9,zoom*(a==="in"?.8:1.25)));};
+ canvas.addEventListener("pointerdown",e=>{down=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);});
+ canvas.addEventListener("pointermove",e=>{if(!down)return;yaw-=(e.clientX-down[0])*.006;tilt=Math.max(-.5,Math.min(.55,tilt+(e.clientY-down[1])*.004));down=[e.clientX,e.clientY];});
+ ["pointerup","pointercancel","lostpointercapture"].forEach(n=>canvas.addEventListener(n,()=>down=null));
+ new IntersectionObserver(es=>seen=es[0].isIntersecting).observe(canvas);
+ let last=0;
+ (function frame(ms){
+  requestAnimationFrame(frame);
+  const dt=Math.min(.05,((ms||0)-last)/1000);last=ms||0;
+  if(!seen||!map)return;
+  const cw=canvas.clientWidth,ch=canvas.clientHeight;if(cw!==w||ch!==h){w=cw;h=ch;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+  /* the marker walks the day's leg */
+  const leg=map.data.legs[day];walkT=calm?1:Math.min(1,walkT+dt/2.8);
+  if(leg){const l=leg.line,f=walkT*(l.length-1),k=Math.min(l.length-2,f|0),r=f-k;
+   map.walker.position.copy(map.on(l[k][0]+(l[k+1][0]-l[k][0])*r,l[k][1]+(l[k+1][1]-l[k][1])*r));}
+  else{const at=map.camps[day]||map.camps.find(Boolean);map.walker.position.copy(at);}
+  let dist,el;
+  if(overview){
+   /* far enough that the whole block fits, whatever the shape of the window */
+   dist=Math.max(map.SX/cam.aspect*2.05,map.SZ*2.0);el=.95;goal.set(0,3,-map.SZ*.04);
+  }else{
+   const pts=leg?leg.line.filter((q,k)=>k%4===0).map(q=>map.on(q[0],q[1])):[map.walker.position];
+   const box=new THREE.Box3().setFromPoints(pts);box.getCenter(goal);const size=box.getSize(v);
+   dist=Math.max(13,Math.max(size.x/Math.min(cam.aspect,1.5),size.z)*2.1+7);el=.82;
+  }
+  dist*=zoom;
+  if(fresh){look.copy(goal);far=dist*1.12;elev=1.25;fresh=false;}
+  const k=1-Math.pow(.04,dt);look.lerp(goal,k);far+=(dist-far)*k;elev+=(el+tilt-elev)*(down?1:k);
+  const e=Math.max(.35,Math.min(1.45,elev));
+  cam.position.set(look.x+Math.sin(yaw)*Math.cos(e)*far,look.y+Math.sin(e)*far,look.z+Math.cos(yaw)*Math.cos(e)*far);
+  cam.lookAt(look);cam.updateMatrixWorld();
+  R.render(scene,cam);
+  /* place labels, dropping any that would sit on top of a more important one */
+  const used=w>600?[[0,0,230,150],[w-330,0,330,62],[0,h-170,370,170]]:[[0,0,230,150]];
+  for(const t of map.tags){
+   v.copy(t.at).project(cam);const x=(v.x+1)/2*w,y=(1-v.y)/2*h;
+   t.el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+   if(!t.w){t.w=t.el.firstElementChild?.offsetWidth||t.el.offsetWidth;t.w=Math.max(t.w,t.el.offsetWidth);t.h=t.el.offsetHeight;}
+   /* a summit name that would collide is raised a little instead of dropped */
+   let box,hit,up=0;
+   for(const lift of t.el.classList.contains("peak")?[0,30,60,-48,-80]:[0]){up=lift;box=[x-t.w/2,y-t.h-8-up,t.w,t.h];
+    hit=box[0]<4||box[0]+t.w>w-4||box[1]<4||y>h-24||used.some(u=>box[0]<u[0]+u[2]&&box[0]+box[2]>u[0]&&box[1]<u[1]+u[3]&&box[1]+box[3]>u[1]);if(!hit)break;}
+   if(up)t.el.style.transform=`translate(${x.toFixed(1)}px,${(y-up).toFixed(1)}px)`;
+   t.el.style.visibility=hit?"hidden":"visible";if(!hit)used.push(box);
+  }
+ })();
+}
+
+/* ---------- the guide: a note for every day, in a walking companion's voice (sample words) ---------- */
+(function(){
+ const card=document.createElement("div");card.className="guide";
+ card.innerHTML=`<svg class="face" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#152c52"/><circle cx="24" cy="21" r="9" fill="#eab762"/><path d="M14 19c1-8 6-11 10-11s9 3 10 11z" fill="#c4452a"/><circle cx="24" cy="7.5" r="2.5" fill="#f1eadd"/><path d="M8 43c2-9 9-12 16-12s14 3 16 12a24 24 0 0 1-32 0z" fill="#3f6a8a"/></svg><div><b>Your guide<small>sample note</small></b><p aria-live="polite"></p></div>`;
+ const stage=$(".stage"),narrow=matchMedia("(max-width:600px)");
+ const place=()=>{card.classList.toggle("below",narrow.matches);narrow.matches?stage.after(card):stage.appendChild(card);};
+ narrow.addEventListener("change",place);place();
+ function note(){
+  const d=TREKS[cur].days,i=day,[name,alt]=d[i],climb=i?alt-d[i-1][1]:0,top=Math.max(...d.map(x=>x[1]));
+  if(/Fly to Lukla/.test(name))return "Namaste, I'm walking with you. After the flight we go gently. Today is for finding your pace, not for speed.";
+  if(/^(Pokhara to|Drive to)/.test(name))return "Namaste, I'm walking with you. Sit by the window today, and tell me over tea how your legs and lungs usually feel.";
+  if(/Rest/.test(name))return "No rushing today. We climb a little, then sleep low again. That is how your body learns the height.";
+  if(/^Fly to Kath|Return to Pokhara/.test(name))return "Last day. Leave me your address, and I will tell you when the rhododendrons are out again.";
+  if(alt===top)return "The high point. We start early and walk slowly. If your head hurts or you feel unwell, tell me. Turning back is always allowed.";
+  if(climb>600)return "A long climb. Small steps, sip water often, and we stop for tea before you think you need it.";
+  if(climb>0)return alt>4000?"The air is thin now. Each evening I ask how you slept and ate, and I check your oxygen.":"Uphill today. Walk at a pace where you can still talk to me.";
+  return "Downhill now. Easy on the lungs, harder on the knees, so use your poles.";
+ }
+ function say(){const p=card.querySelector("p"),t=note();if(p.textContent===t)return;p.textContent=t;card.classList.remove("say");void card.offsetWidth;card.classList.add("say");}
+ new MutationObserver(say).observe($(".tag"),{subtree:true,childList:true,characterData:true});
+ say();
+})();
+
+/* ---------- the guide's logbook: every fact is left blank for the agency to fill ---------- */
+(function(){
+ const face=document.querySelector(".guide .face").outerHTML;
+ const rows=a=>"<dl>"+a.map(([k,v])=>"<div><dt>"+k+"</dt><dd>"+v+"</dd></div>").join("")+"</dl>";
+ const book=document.createElement("dialog");book.className="book";book.setAttribute("aria-label","Your guide's trail logbook");
+ book.innerHTML=`<button type="button" class="close" aria-label="Close">×</button><div class="pages">
+  <div>${face}<h3>Guide's name</h3><p class="kind">Your guide · trail logbook</p>
+   ${rows([["Home village","To be added"],["Years guiding","—"],["Treks completed","—"],["Languages","To be added"],["Guide licence","Number to be added"],["First aid","Certificate and date"],["Altitude training","To be added"]])}</div>
+  <div><p class="kind">In their own words</p><blockquote>“The guide's own few lines go here: why they walk these hills, and what they want you to notice.”</blockquote>
+   <p class="kind">Routes walked</p><div class="stamps">${TREKS.map(t=>"<span><b>—</b>times<br>"+t.name.replace(/ (Base Camp|Valley)/,"")+"</span>").join("")}</div>
+   <p class="kind" style="margin-top:28px">From walkers they have led</p><blockquote>“A real walker's note goes here.”</blockquote>
+   <p class="small">Sample page. Nothing here is filled in until the agency gives the real guide's details.</p></div></div>`;
+ document.body.appendChild(book);
+ book.querySelector(".close").onclick=()=>book.close();
+ book.addEventListener("click",e=>{if(e.target===book)book.close();});
+ const b=document.createElement("button");b.type="button";b.dataset.guide="";b.textContent="Open my logbook";document.querySelector(".guide div").appendChild(b);
+ document.addEventListener("click",e=>{if(e.target.closest("[data-guide]"))book.showModal();});
+})();
+try{if(window.THREE)start3D();}catch(err){console.warn("3D not available",err);onDay=onTrek=()=>{};}
+setTrek(0);quote();
+</script>
+</body>
+</html>
